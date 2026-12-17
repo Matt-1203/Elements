@@ -17,9 +17,9 @@ const HomePage = () => {
           <source media="(max-width: 600px)" srcSet={LogoLight} />
           <img src={Logo} alt="Photography Elements" />
         </picture>
-        <h1 style={{ fontSize: "140px" }}>ELEM<br />ENTS</h1>
+        <h1 style={{ fontSize: "120px" }}>ELEM<br />ENTS</h1>
         <div style={{ height: "20px" }}></div>
-        <h1 style={{ fontSize: "60px", fontWeight: 500 }}> PORTFOLIO // GUIDE</h1>
+        <h1 style={{ fontSize: "40px", fontWeight: 500 }}> PORTFOLIO // GUIDE</h1>
         <div style={{ height: "20px" }}></div>
         <p>MATTHEW TAYLOR</p>
       </section>
