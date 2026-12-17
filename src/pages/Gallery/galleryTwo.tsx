@@ -1,7 +1,6 @@
 import './gallery.css';
 import { Box, Typography } from '@mui/material';
 import React, { useRef, useState } from 'react';
-import DashboardHeader from "../../components/Header";
 import DashboardFooter from "../../components/Footer";
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { useNavigate } from 'react-router-dom';
@@ -67,7 +66,6 @@ export const GalleryTwo: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const portfolioRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const lastWheelTime = useRef(0);
 
   // Function to select a card and scroll it into view
   const selectCard = (index: number) => {
@@ -91,17 +89,6 @@ export const GalleryTwo: React.FC = () => {
     setActiveIndex(closestIndex);
   };
 
-  // Handle wheel event to navigate between cards based on scroll direction
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    e.preventDefault();
-    // Throttle the wheel event to prevent rapid scrolling
-    const now = Date.now();
-    if (now - lastWheelTime.current < 450) return;
-    lastWheelTime.current = now;
-    selectCard(activeIndex + (e.deltaY > 0 ? 1 : -1));
-  };
-
   // Create a custom theme for the MUI components
   const theme = createTheme({
     palette: {
@@ -116,7 +103,6 @@ export const GalleryTwo: React.FC = () => {
 
   return (
     <div>
-        <DashboardHeader />
     <div className="gallery-app-root">
       <ThemeProvider theme={theme}>
       {/* HEADER */}
@@ -134,23 +120,17 @@ export const GalleryTwo: React.FC = () => {
       </section>
 
       {/* SECTION 2 */}
-      <section className="white-section-overlay brutalist-gallery-hero">
-        <div className="gallery-split-layout">
-          <div className="gallery-black-block">
-            <h1 className="gallery-title">
-              THE ELEMENTS<br />SETS
-            </h1>
-          </div>
-          <div className="gallery-hero-image-wrap">
-            <img src={Ten} alt="Gallery Visitors" />
-          </div>
-          <div className="gallery-hero-text-wrap">
-            <p>Extensively represented across the Elements catalogue series, this selection includes works drawn from the catalogues and related studies. Explore the additional collections below.</p>
-            <div className="gallery-btn-spacer"/>
-            <button className="gallery-btn" onClick={() => navigate('/gallery')}>
-              <span>CATALOGUES</span>
-              <span className="btn-arrow">›</span>
-            </button>
+      <section className="white-section-overlay gallery-feature-hero">
+        <div className="gallery-feature-image-wrap">
+          <img src={Ten} alt="Still lake beneath mountain silhouettes at dusk" />
+          <div className="gallery-feature-overlay">
+            <div className="gallery-feature-copy">
+              <p>Extensively represented across the Elements catalogue series, this selection includes works drawn from the catalogues and related collections. Explore others below.</p>
+              <button className="gallery-btn" type="button" onClick={() => navigate('/gallery')}>
+                <span>CATALOGUES</span>
+                <span className="btn-arrow">›</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -163,7 +143,7 @@ export const GalleryTwo: React.FC = () => {
           <div className="fragments-header">
             <h2 className="gallery-display-title">CURRENT IMAGES IN THIS COLLECTION.</h2>
           </div>
-          <Box ref={portfolioRef} onScroll={handleScroll} onWheel={handleWheel} className="portfolio-horizontal-scroll" sx={{display: "flex", alignItems: "flex-start", gap: { xs: 4, md: 8 }, overflowX: "auto", pb: 6, pt: 1}}>
+          <Box ref={portfolioRef} onScroll={handleScroll} className="portfolio-horizontal-scroll" sx={{display: "flex", alignItems: "flex-start", gap: { xs: 4, md: 8 }, overflowX: "auto", px: { xs: "max(0px, calc((100% - 240px) / 2))", sm: "max(0px, calc((100% - 280px) / 2))", md: "max(0px, calc((100% - 340px) / 2))" }, pb: 6, pt: 1}}>
           {GALLERY_CARDS.map((card, idx) => (
             <Box ref={(element: HTMLDivElement | null) => { cardRefs.current[idx] = element; }} key={idx} className={`portfolio-card ${idx === activeIndex ? 'is-active' : ''}`} onClick={() => selectCard(idx)} sx={{width: { xs: 240, sm: 280, md: 340 }, minWidth: { xs: 240, sm: 280, md: 340 }, flexShrink: 0, display: "flex", flexDirection: "column", gap: 2, aspectRatio: '3 / 4'}}>
               {/* Image Container */}

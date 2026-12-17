@@ -1,7 +1,6 @@
 import './gallery.css';
 import { Box, Typography } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
-import DashboardHeader from "../../components/Header";
 import DashboardFooter from "../../components/Footer";
 import SouthEastIcon from '@mui/icons-material/SouthEast';
 import SouthWestIcon from '@mui/icons-material/SouthWest';
@@ -194,7 +193,7 @@ const SERVICE_ITEMS = [
     tag: '//03',
     title: 'LIGHT & MOTION',
     category: '[03/ABSTRACT & MINIMALISM]',
-    text: 'These studies are among the collection’s strongest examples of abstraction and minimalism. The emphasis on tone, colour, and texture removes clear subject definition, allowing the image itself to become the focus of the work.',
+    text: 'These works are amongnst this collection’s strongest examples of abstraction and minimalism. The emphasis on tone, colour, and texture removes clear subject definition, allowing the image itself to become the focus of the work.',
     images: [
       { src: Fourteen, title: 'Against the Tide' },
       { src: ThirtySix, title: 'Into Troubled Waters' },
@@ -209,7 +208,6 @@ export const GalleryOne: React.FC = () => {
   const [serviceImageIndexes, setServiceImageIndexes] = useState(() => SERVICE_ITEMS.map(() => 0));
   const portfolioRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const lastWheelTime = useRef(0);
 
   // Effect to automatically cycle through service images every 8 seconds (for upper section)
   useEffect(() => {
@@ -243,17 +241,6 @@ export const GalleryOne: React.FC = () => {
     setActiveIndex(closestIndex);
   };
 
-  // Handle wheel event to navigate between cards based on scroll direction
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    e.preventDefault();
-    // Throttle the wheel event to prevent rapid scrolling
-    const now = Date.now();
-    if (now - lastWheelTime.current < 450) return;
-    lastWheelTime.current = now;
-    selectCard(activeIndex + (e.deltaY > 0 ? 1 : -1));
-  };
-
   // Create a custom theme for the MUI components
   const theme = createTheme({
     palette: {
@@ -271,7 +258,6 @@ export const GalleryOne: React.FC = () => {
 
   return (
     <div>
-        <DashboardHeader />
     <div className="gallery-app-root">
       <ThemeProvider theme={theme}>
       {/* HEADER */}
@@ -318,82 +304,70 @@ export const GalleryOne: React.FC = () => {
       </section>
 
       {/* SECTION 2 */}
-      <section className="white-section-overlay brutalist-gallery-hero">
-        <div className="gallery-split-layout">
-          <div className="gallery-black-block">
-            <h1 className="gallery-title">
-              THE ELEMENTS<br />SETS
-            </h1>
-          </div>
-          <div className="gallery-hero-image-wrap">
-            <img src={Six} alt="Gallery Visitors" />
-          </div>
-          <div className="gallery-hero-text-wrap">
-            <p>Extensively represented across the Elements catalogue series, this selection includes works drawn from the catalogues and related studies. Explore the additional collections below.</p>
-            <div className="gallery-btn-spacer"/>
-            <button className="gallery-btn" onClick={() => navigate('/gallery')}>
-              <span>CATALOGUES</span>
-              <span className="btn-arrow">›</span>
-            </button>
+      <section className="white-section-overlay gallery-feature-hero">
+        <div className="gallery-feature-image-wrap">
+          <img src={Six} alt="A still lake at dusk with its reflection" />
+          <div className="gallery-feature-overlay">
+            <div className="gallery-feature-copy">
+              <p>Extensively represented across the Elements catalogue series, this selection includes works drawn from the catalogues and related collections. Explore others below.</p>
+              <button className="gallery-btn" type="button" onClick={() => navigate('/gallery')}>
+                <span>CATALOGUES</span>
+                <span className="btn-arrow">›</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* SECTION 3 */}
-      <section className="white-section-overlay">
+      <section className="white-section-overlay gallery-features-section">
         <div className="gallery-container">
-          <div className="section-tag">// COLLECTION FEATURES</div>
-          <h2 className="gallery-display-title">EVERYTHING HAS ITS WONDERS.</h2>
-          <p className="gallery-intro-sub">Compelling imagery can often be found in the everyday. From bridges to moss, subtle detail and structure reveal themselves through close observation. This section highlights the strongest landscape studies from the collection.</p>
-          <div style={{padding: "10px"}} />
+          <div className="collection-features-heading">
+            <div>
+              <div className="section-tag">// COLLECTION FEATURES</div>
+              <h2 className="gallery-display-title">EVERYTHING HAS ITS WONDERS.</h2>
+            </div>
+            <p className="gallery-intro-sub">Compelling imagery can often be found in the everyday. From bridges to moss, subtle detail and structure reveal themselves through close observation. This section highlights some landscape works from the collection.</p>
+          </div>
           <div className="services-list">
             {SERVICE_ITEMS.map((item, idx) => {
               const activeServiceImage = item.images[serviceImageIndexes[idx]];
 
               return (
-              <div key={idx} className={`service-row${idx === 1 ? ' service-row-reversed' : ''}`}>
-                <div className="service-row-header">
-                  <span>{item.tag}</span>
-                  <span className="arrow-icon">↘</span>
-                </div>
-                <div className="service-row-content">
+                <article key={idx} className={`service-row${idx % 2 !== 0 ? ' service-row-reversed' : ''}`}>
+                  <div className="service-row-header">
+                    <span>{item.tag} <span className="service-category">{item.category}</span></span>
                     {idx % 2 !== 0 ? (
-                        isMobile ? (
-                          <SouthWestIcon className="one-row-icon" color="secondary" sx={{ width: 48, height: 48, position: "absolute", top: 0, right: 0 }} />
-                        ) : (
-                          <SouthWestIcon className="one-row-icon" color="secondary" sx={{ width: 48, height: 48, position: "absolute", bottom: 0, left: "65%" }} />
-                        )
-                      ) : (
-                        isMobile ? (
-                          <SouthEastIcon className="one-row-icon" color="secondary" sx={{ width: 48, height: 48, position: "absolute", top: 0, right: 0 }} />
-                        ) : (
-                        <SouthEastIcon className="one-row-icon" color="secondary" sx={{ width: 48, height: 48, position: "absolute", bottom: 0, right: "65%" }} />
-                      ))}
-                  <div className="service-text-left">
-                    <h3>{item.title}</h3>
-                    <sub className="service-category">{item.category}</sub>
-                    <p>{item.text}</p>
+                      <SouthWestIcon className="service-direction-icon" aria-hidden="true" />
+                    ) : (
+                      <SouthEastIcon className="service-direction-icon" aria-hidden="true" />
+                    )}
                   </div>
-                  <div className="service-media">
-                    <img key={`${idx}-${serviceImageIndexes[idx]}`} src={activeServiceImage.src} alt={activeServiceImage.title} />
-                    <div className="service-image-meta">
-                      <p key={`${idx}-title-${serviceImageIndexes[idx]}`} className="service-image-title">{activeServiceImage.title}</p>
-                      <div className="service-image-dots" aria-label={`${item.title} images`}>
-                        {item.images.map((image, imageIndex) => (
-                          <button
-                            key={image.title}
-                            className={imageIndex === serviceImageIndexes[idx] ? 'is-active' : ''}
-                            type="button"
-                            onClick={() => setServiceImageIndexes((currentIndexes) => currentIndexes.map((currentIndex, serviceIndex) => serviceIndex === idx ? imageIndex : currentIndex))}
-                            aria-label={`Show ${image.title}`}
-                            aria-current={imageIndex === serviceImageIndexes[idx] ? 'true' : undefined}
-                          />
-                        ))}
+                  <div className="service-row-content">
+                    <div className="service-text-left">
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                    <div className="service-media">
+                      <img key={`${idx}-${serviceImageIndexes[idx]}`} src={activeServiceImage.src} alt={activeServiceImage.title} />
+                      <div className="service-image-meta">
+                        <p key={`${idx}-title-${serviceImageIndexes[idx]}`} className="service-image-title">{activeServiceImage.title}</p>
+                        <div className="service-image-dots" aria-label={`${item.title} images`}>
+                          {item.images.map((image, imageIndex) => (
+                            <button
+                              key={image.title}
+                              className={imageIndex === serviceImageIndexes[idx] ? 'is-active' : ''}
+                              type="button"
+                              onClick={() => setServiceImageIndexes((currentIndexes) => currentIndexes.map((currentIndex, serviceIndex) => serviceIndex === idx ? imageIndex : currentIndex))}
+                              aria-label={`Show ${image.title}`}
+                              aria-current={imageIndex === serviceImageIndexes[idx] ? 'true' : undefined}
+                            />
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
+                </article>
               );
             })}
           </div>
@@ -412,7 +386,7 @@ export const GalleryOne: React.FC = () => {
           <div className="gallery-grid-left">
             <h2 className="gallery-subtitle">The Animal Kingdom</h2>
             <div style={{paddingTop: "3rem"}}></div>
-            <p className="gallery-body">Animal studies form an important part of the collection, reflecting an ongoing interest in observational photography and species documentation. Notable examples include the Kingfisher, Spoonbill, and Lemurs.</p>
+            <p className="gallery-body">Animal works form an important part of this collection, reflecting an ongoing interest in observational photography and species documentation. Notable examples from this collection include the Kingfisher, Spoonbill, and Lemurs.</p>
           </div>
           <div className="gallery-grid-right">
             <img src={TwentyEight} alt="Main Exhibition Room" />
@@ -425,7 +399,7 @@ export const GalleryOne: React.FC = () => {
             <img src={ThirtyThree} alt="Exhibition Hallway" />
             <div className="gallery-cta-card">
               <h3>LONG EXPOSURE</h3>
-              <p>Waterfall studies were another significant focus within this body of work. The image above is a representative example, captured in the Peak District.</p>
+              <p>Waterfall were another significant focus within this collection. The image above is a representative example, captured in the Peak District.</p>
             </div>
           </div>
         </div>
@@ -437,7 +411,7 @@ export const GalleryOne: React.FC = () => {
           <div className="section-tag">//WATER EXHIBITIONS</div>
           <div className="fragments-header">
             <h2 className="gallery-display-title">Fragments of Stillness.</h2>
-            <p className="fragments-intro">Water is a recurring subject within this collection, with a series of long-exposure studies exploring different bodies of water and their reflective qualities.</p>
+            <p className="fragments-intro">Water is a recurring subject within this collection, with a series of long-exposure works exploring different bodies of water and their reflective qualities.</p>
           </div>
 
           <div className="fragments-grid">
@@ -469,7 +443,7 @@ export const GalleryOne: React.FC = () => {
           <div className="fragments-header">
             <h2 className="gallery-display-title">OTHER NOTABLE IMAGES IN THIS COLLECTION.</h2>
           </div>
-          <Box ref={portfolioRef} onScroll={handleScroll} onWheel={handleWheel} className="portfolio-horizontal-scroll" sx={{display: "flex", alignItems: "flex-start", gap: { xs: 4, md: 8 }, overflowX: "auto", pb: 6, pt: 1}}>
+          <Box ref={portfolioRef} onScroll={handleScroll} className="portfolio-horizontal-scroll" sx={{display: "flex", alignItems: "flex-start", gap: { xs: 4, md: 8 }, overflowX: "auto", px: { xs: "max(0px, calc((100% - 220px) / 2))", sm: "max(0px, calc((100% - 280px) / 2))", md: "max(0px, calc((100% - 340px) / 2))" }, pb: 6, pt: 1}}>
           {GALLERY_CARDS.map((card, idx) => (
             <Box ref={(element: HTMLDivElement | null) => { cardRefs.current[idx] = element; }} key={idx} className={`portfolio-card ${idx === activeIndex ? 'is-active' : ''}`} onClick={() => selectCard(idx)} sx={{width: { xs: 220, sm: 280, md: 340 }, minWidth: { xs: 220, sm: 280, md: 340 }, flexShrink: 0, display: "flex", flexDirection: "column", gap: 2}}>
               {/* Image Container */}

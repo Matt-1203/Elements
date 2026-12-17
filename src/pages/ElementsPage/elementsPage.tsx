@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import "./ElementsPage.css"
-import DashboardHeader from "../../components/Header";
 import DashboardFooter from "../../components/Footer";
 import { Box, Typography, Button } from '@mui/material';
 import { gsap } from 'gsap';
@@ -127,7 +126,6 @@ export const ElementsPage: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const portfolioRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const lastWheelTime = useRef(0);
 
   // Function to select a card based on index and scroll it into view
   const selectCard = (index: number) => {
@@ -151,20 +149,8 @@ export const ElementsPage: React.FC = () => {
     setActiveIndex(closestIndex);
   };
 
-  // Handle wheel event to navigate between cards based on scroll direction
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    e.preventDefault();
-
-    const now = Date.now();
-    if (now - lastWheelTime.current < 450) return;
-    lastWheelTime.current = now;
-    selectCard(activeIndex + (e.deltaY > 0 ? 1 : -1));
-  };
-
   return (
     <div>
-        <DashboardHeader />
     <div className="portfolio-container">
       {/* Hero Section */}
       <section className="hero-section">
@@ -291,7 +277,7 @@ export const ElementsPage: React.FC = () => {
 
         {/* Horizontal Scroll Track */}
         <Box className="portfolio-carousel" role="region" aria-label="Portfolio projects">
-          <Box ref={portfolioRef} onScroll={handleScroll} onWheel={handleWheel} className="portfolio-horizontal-scroll" sx={{display: "flex", alignItems: "flex-start", gap: { xs: 4, md: 8 }, overflowX: "auto", pb: 6, pt: 1}}>
+          <Box ref={portfolioRef} onScroll={handleScroll} className="portfolio-horizontal-scroll" sx={{display: "flex", alignItems: "flex-start", gap: { xs: 4, md: 8 }, overflowX: "auto", px: { xs: "max(0px, calc((100% - 220px) / 2))", sm: "max(0px, calc((100% - 280px) / 2))", md: "max(0px, calc((100% - 340px) / 2))" }, pb: 6, pt: 1}}>
           {GALLERY_CARDS.map((card, idx) => (
             <Box ref={(element: HTMLDivElement | null) => { cardRefs.current[idx] = element; }} key={idx} className={`portfolio-card ${idx === activeIndex ? 'is-active' : ''}`} onClick={() => selectCard(idx)} sx={{width: { xs: 220, sm: 280, md: 340 }, minWidth: { xs: 220, sm: 280, md: 340 }, flexShrink: 0, display: "flex", flexDirection: "column", gap: 2}}>
               {/* Image Container */}

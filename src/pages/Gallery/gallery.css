@@ -26,8 +26,8 @@ body, html {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   overscroll-behavior-x: contain;
-  overscroll-behavior-y: none;
-  touch-action: pan-x;
+  overscroll-behavior-y: auto;
+  touch-action: pan-x pan-y;
   cursor: grab;
 }
 
@@ -269,120 +269,180 @@ body, html {
   margin-top: 8px;
 }
 
-/* 3. BRUTALIST GALLERY HERO */
-.gallery-split-layout {
-  display: grid;
-  grid-template-columns: 350px 1fr 300px;
-  align-items: stretch;
-  max-width: 1200px;
-  margin: 0 auto;
+/* 3. FULL-BLEED FEATURE */
+.gallery-feature-hero {
+  padding: 0;
 }
 
-.gallery-black-block {
-  background-color: var(--bg-black);
-  color: var(--bg-white);
-  padding: 40px;
-  display: flex;
-  align-items: center;
+.gallery-feature-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #111;
 }
 
-.gallery-title {
-  font-size: 2.8rem;
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.gallery-hero-image-wrap img {
+.gallery-feature-image-wrap > img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
-.gallery-hero-text-wrap {
-  padding: 40px;
+.gallery-feature-overlay {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: var(--bg-white);
+  align-items: flex-end;
+  padding: clamp(24px, 7vw, 104px);
+  color: var(--bg-white);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.25) 58%, transparent),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.32), transparent 68%);
 }
 
-.gallery-hero-text-wrap p {
-  color: #666;
-  font-size: 0.9rem;
-  line-height: 1.6;
+.gallery-feature-copy {
+  max-width: 620px;
+}
+
+.gallery-feature-copy p {
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.55;
 }
 
 .gallery-btn {
-  background-color: var(--bg-black);
-  color: var(--bg-white);
+  min-width: 190px;
+  background-color: var(--bg-white);
+  color: var(--bg-black);
   border: none;
-  padding: 16px 24px;
+  padding: 15px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
   font-weight: 700;
   letter-spacing: 0.1em;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.gallery-btn:hover {
+  background-color: var(--bg-black);
+  color: var(--bg-white);
+}
+
+.gallery-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .gallery-btn .btn-arrow {
-  color: var(--bg-white);
-  padding: 4px 12px;
-  margin-right: -24px;
+  margin-left: 32px;
+  font-size: 1.4rem;
+  line-height: 1;
 }
 
-/* 4. SERVICES ROW */
-.service-row {
+/* 4. COLLECTION FEATURES */
+.gallery-features-section {
+  padding: clamp(72px, 9vw, 128px) 24px;
+}
+
+.collection-features-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.8fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 96px);
+  margin-bottom: 48px;
+}
+
+.collection-features-heading .section-tag {
+  margin-bottom: 18px;
+}
+
+.collection-features-heading .gallery-display-title {
+  max-width: 650px;
+  margin: 0;
+}
+
+.gallery-intro-sub {
+  max-width: 500px;
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.services-list {
   border-top: 1px solid #e5e5e5;
-  padding: 32px 0;
+}
+
+.service-row {
+  padding: 24px 0 36px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .service-row-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 0.75rem;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  letter-spacing: 0.1em;
+  margin-bottom: 22px;
+}
+
+.service-category {
+  display: inline-block;
+  margin: 0 0 0 14px;
+  color: #888;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.service-direction-icon {
+  width: 30px;
+  height: 30px;
+  color: #555;
 }
 
 .service-row-content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 1.6fr);
-  gap: 32px;
-  align-items: flex-start;
-  position: relative;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 120px);
 }
 
 .service-row-reversed .service-row-content {
-  grid-template-columns: minmax(360px, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
 }
 
 .service-row-reversed .service-media {
   order: -1;
 }
 
-.service-media {
-  width: 100%;
+.service-text-left {
+  max-width: 460px;
 }
 
 .service-text-left h3 {
-  font-size: 1.8rem;
-  font-weight: 500;
-  margin: 0 0 12px 0;
-  height: 100%;
-  position: relative;
-  line-height: 1.1;
+  margin: 0 0 16px;
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
-.service-category {
-  display: block;
-  margin: 0 0 12px 0;
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  text-transform: uppercase;
+.service-text-left p {
+  max-width: 430px;
+  margin: 0;
+  color: #666;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.service-media {
+  width: 100%;
 }
 
 .service-media img {
@@ -399,7 +459,9 @@ body, html {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 10px 0 0;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e5e5e5;
 }
 
 .service-image-title {
@@ -575,11 +637,13 @@ body, html {
 
 /* RESPONSIVE DESIGN */
 @media (max-width: 900px) {
-  .gallery-split-layout {
-    grid-template-columns: 1fr;
-  }
   .gallery-studio-grid, .service-row-content, .gallery-grid-container, .fragments-grid {
     grid-template-columns: 1fr;
+  }
+
+  .collection-features-heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .service-row-reversed .service-row-content {
@@ -590,8 +654,8 @@ body, html {
     order: 0;
   }
 
-  .service-media img {
-    height: 320px;
+  .service-row-content {
+    gap: 24px;
   }
 
   .stat-icon {
@@ -600,8 +664,44 @@ body, html {
     right: 0;
   }
 
-  .gallery-btn-spacer {
-    padding-top: 50px;
+  .gallery-feature-overlay {
+    padding: 20px;
+  }
+
+  .gallery-feature-copy p {
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+
+  .gallery-btn {
+    min-width: 160px;
+    padding: 12px 14px;
+  }
+
+  .gallery-btn .btn-arrow {
+    margin-left: 20px;
+  }
+
+  .service-row {
+    padding: 20px 0 28px;
+  }
+
+  .service-row-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .service-category {
+    display: block;
+    margin: 6px 0 0;
+  }
+
+  .service-direction-icon {
+    flex: 0 0 auto;
+  }
+
+  .service-row-reversed .service-media {
+    order: 0;
   }
 
   .gallery-logo {
