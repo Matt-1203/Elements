@@ -125,9 +125,9 @@ export const GalleryTwo: React.FC = () => {
           <img src={Ten} alt="Still lake beneath mountain silhouettes at dusk" />
           <div className="gallery-feature-overlay">
             <div className="gallery-feature-copy">
-              <p>Extensively represented across the Elements catalogue series, this selection includes works drawn from the catalogues and related collections. Explore others below.</p>
+              <p>Explore other collections below.</p>
               <button className="gallery-btn" type="button" onClick={() => navigate('/gallery')}>
-                <span>CATALOGUES</span>
+                <span>COLLECTIONS</span>
                 <span className="btn-arrow">›</span>
               </button>
             </div>
