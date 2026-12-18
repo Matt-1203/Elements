@@ -171,7 +171,7 @@ const SERVICE_ITEMS = [
     tag: '//01',
     title: 'NATURE CLOSE UP',
     category: '[01/NATURE PHOTOGRAPHY]',
-    text: 'These works are distinguished by their use of line and curvature to shape the composition. The contrast between foreground and background directs attention upward through the frame, reinforcing a strong sense of movement and depth.',
+    text: 'These works were achieved by the use of line and curvature to shape the composition. The contrast between foreground and background directs attention upward through the frame, reinforcing a sense of movement and depth.',
     images: [
       { src: Five, title: 'Morning Dew' },
       { src: Nineteen, title: 'Headfirst' },
@@ -182,7 +182,7 @@ const SERVICE_ITEMS = [
     tag: '//02',
     title: 'MANCHESTER',
     category: '[02/URBAN PHOTOGRAPHY]',
-    text: 'Characterised by symmetry and directional structure, these images examine the built environment across Manchester. The use of deep blues, reds, and purples heightens the contrast, creating a more formal and ordered urban aesthetic.',
+    text: 'Characterised by symmetry and structure, these images explore the urban environment across Manchester. The use of deep blues, reds, and purples increases contrast with the dark backgrounds, creating a ordered urban look.',
     images: [
       { src: Four, title: 'Motion' },
       { src: ThirtyFour, title: 'Symmetric Systems' },
@@ -193,7 +193,7 @@ const SERVICE_ITEMS = [
     tag: '//03',
     title: 'LIGHT & MOTION',
     category: '[03/ABSTRACT & MINIMALISM]',
-    text: 'These works are amongnst this collection’s strongest examples of abstraction and minimalism. The emphasis on tone, colour, and texture removes clear subject definition, allowing the image itself to become the focus of the work.',
+    text: 'These works are amongnst this collection’s strongest examples of abstraction and minimalism. The emphasis on tone, colour, and texture help remove subject definition, allowing these small details to become the focus of the work.',
     images: [
       { src: Fourteen, title: 'Against the Tide' },
       { src: ThirtySix, title: 'Into Troubled Waters' },
@@ -282,7 +282,7 @@ export const GalleryOne: React.FC = () => {
 
           <div className="gallery-studio-grid">
             <div className="studio-col-left">
-              <p className="body-copy">This collection presents a selection of images from the first three years of photographic study, with emphasis on exploration across Lancashire and the identification of recurring visual themes. Colour and clarity were central considerations throughout the series and remain defining qualities of the work.</p>
+              <p className="body-copy">This collection presents a selection of images from my first three years of photography, with emphasis on exploration across Lancashire and the identification of recurring visual themes. Colour and clarity were central considerations throughout the series and developed throughout this collection.</p>
               <div className="stat-box">
                 <span className="stat-num">45+</span>
                 <span className="stat-label">PHOTOGRAPHS</span>
@@ -309,9 +309,9 @@ export const GalleryOne: React.FC = () => {
           <img src={Six} alt="A still lake at dusk with its reflection" />
           <div className="gallery-feature-overlay">
             <div className="gallery-feature-copy">
-              <p>Extensively represented across the Elements catalogue series, this selection includes works drawn from the catalogues and related collections. Explore others below.</p>
+              <p>Explore other collections below.</p>
               <button className="gallery-btn" type="button" onClick={() => navigate('/gallery')}>
-                <span>CATALOGUES</span>
+                <span>COLLECTIONS</span>
                 <span className="btn-arrow">›</span>
               </button>
             </div>
@@ -327,7 +327,7 @@ export const GalleryOne: React.FC = () => {
               <div className="section-tag">// COLLECTION FEATURES</div>
               <h2 className="gallery-display-title">EVERYTHING HAS ITS WONDERS.</h2>
             </div>
-            <p className="gallery-intro-sub">Compelling imagery can often be found in the everyday. From bridges to moss, subtle detail and structure reveal themselves through close observation. This section highlights some landscape works from the collection.</p>
+            <p className="gallery-intro-sub">Compelling imagery can often be found in the everyday. From bridges to moss, unique details and structures can be found through observation at different angles and perspectives. This section highlights some landscape works from the collection.</p>
           </div>
           <div className="services-list">
             {SERVICE_ITEMS.map((item, idx) => {
@@ -386,7 +386,7 @@ export const GalleryOne: React.FC = () => {
           <div className="gallery-grid-left">
             <h2 className="gallery-subtitle">The Animal Kingdom</h2>
             <div style={{paddingTop: "3rem"}}></div>
-            <p className="gallery-body">Animal works form an important part of this collection, reflecting an ongoing interest in observational photography and species documentation. Notable examples from this collection include the Kingfisher, Spoonbill, and Lemurs.</p>
+            <p className="gallery-body">Animal photography was also an important part of this collection, reflecting an ongoing interest. Notable examples from this collection include the Kingfisher, Spoonbill, and Lemurs.</p>
           </div>
           <div className="gallery-grid-right">
             <img src={TwentyEight} alt="Main Exhibition Room" />
@@ -411,7 +411,7 @@ export const GalleryOne: React.FC = () => {
           <div className="section-tag">//WATER EXHIBITIONS</div>
           <div className="fragments-header">
             <h2 className="gallery-display-title">Fragments of Stillness.</h2>
-            <p className="fragments-intro">Water is a recurring subject within this collection, with a series of long-exposure works exploring different bodies of water and their reflective qualities.</p>
+            <p className="fragments-intro">Water, like animals, is a recurring theme. This series of images was created through long-exposure photography, exploring different bodies of water and their reflective qualities.</p>
           </div>
 
           <div className="fragments-grid">
